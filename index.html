@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jacdoesit — puzzle games</title>
+<meta name="description" content="Puzzle games by jacdoesit: Jelly Roomies, MIDPOINT, Second Hand and Driftboard. Free on the App Store and Google Play.">
+<meta property="og:title" content="jacdoesit — puzzle games">
+<meta property="og:description" content="Jelly Roomies, MIDPOINT, Second Hand and Driftboard. Free to play.">
+<meta property="og:image" content="https://jacdoesit.github.io/icons/jelly-roomies.png">
+<meta name="theme-color" content="#E3E1EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#4A4868" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/Outfit-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face { font-family: Outfit; font-weight: 500; font-display: swap; src: url(fonts/Outfit-Medium.ttf) format("truetype"); }
+@font-face { font-family: Outfit; font-weight: 600; font-display: swap; src: url(fonts/Outfit-SemiBold.ttf) format("truetype"); }
+@font-face { font-family: Outfit; font-weight: 700; font-display: swap; src: url(fonts/Outfit-Bold.ttf) format("truetype"); }
+
+/* Colours: standards/LOOK.md (minimal 3D look) and standards/UI.md */
+:root {
+  --ground: #E3E1EE; --ground-shadow: #CCCDDF;
+  --board: #F6F5FB;
+  --cell-a: #D6D3E6; --cell-lip: #8E8BA8;
+  --text: #3B3956; --soft: #5A587E;
+  --blue: #2F7DF0; --blue-lip: #1F5CC0; --cream: #FFFAF0;
+  --focus: #3B3956;
+}
+:root[data-theme="dark"] {
+  --ground: #4A4868; --ground-shadow: #434261;
+  --board: #6B6990;
+  --cell-a: #5A587E; --cell-lip: #3B3956;
+  --text: #FFFAF0; --soft: #D6D4EA;
+  --focus: #FFFAF0;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  background: var(--ground); color: var(--text);
+  font: 500 17px/1.45 Outfit, system-ui, -apple-system, "Segoe UI", sans-serif;
+  transition: background-color .25s, color .25s;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+.page { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.chip {
+  font: inherit; color: var(--text);
+  width: 44px; height: 44px; border: 0; border-radius: 14px;
+  background: var(--cell-a); box-shadow: 0 3px 0 var(--cell-lip);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .08s, box-shadow .08s, background-color .25s;
+}
+.chip:active { transform: translateY(3px); box-shadow: 0 0 0 var(--cell-lip); }
+.chip svg { width: 20px; height: 20px; fill: currentColor; }
+:root[data-theme="dark"] .i-moon, :root:not([data-theme="dark"]) .i-sun { display: none; }
+
+h1 { font-weight: 700; font-size: clamp(34px, 10vw, 48px); line-height: 1; margin: 0; letter-spacing: -.01em; }
+.role { font-weight: 600; font-size: 18px; margin: 8px 0 0; color: var(--soft); }
+
+.games { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.slab {
+  background: var(--board); border-radius: 26px; padding: 16px;
+  box-shadow: 0 8px 0 var(--ground-shadow);
+  transition: background-color .25s, box-shadow .25s;
+}
+.head { display: flex; align-items: center; gap: 14px; }
+.head img { width: 72px; height: 72px; border-radius: 18px; flex: none; box-shadow: 0 4px 0 var(--ground-shadow); }
+h2 { font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0 0 4px; }
+.line { margin: 0; font-size: 15px; color: var(--soft); }
+.stores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.store {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 10px; border-radius: 16px; text-decoration: none;
+  font-weight: 600; font-size: 17px; white-space: nowrap;
+  background: var(--cell-a); color: var(--text); box-shadow: 0 4px 0 var(--cell-lip);
+  transition: transform .08s, box-shadow .08s, background-color .25s;
+}
+.store:active { transform: translateY(4px); box-shadow: 0 0 0 var(--cell-lip); }
+.store.main { background: var(--blue); color: var(--cream); box-shadow: 0 5px 0 var(--blue-lip); }
+.store.main:active { transform: translateY(5px); box-shadow: 0 0 0 var(--blue-lip); }
+.store.soon { background: none; box-shadow: inset 0 0 0 2px var(--cell-a); color: var(--soft); font-size: 15px; }
+.store svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+
+footer { color: var(--soft); font-size: 14px; text-align: center; padding-top: 4px; }
+footer a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 359px) { .stores { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; } }
+</style>
+<script>
+// Set theme before first paint.
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+</head>
+<body>
+<div class="page">
+
+  <div class="bar">
+    <header>
+      <h1>jacdoesit</h1>
+      <p class="role">Puzzle games. Free to play.</p>
+    </header>
+    <button class="chip" id="theme" type="button" aria-label="Light / dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 14.6A8.500 8.500 0 0 1 9.400 3.700a1 1 0 0 0-1.300-1.200 10 10 0 1 0 13.400 13.400 1 1 0 0 0-1.200-1.300z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></g></svg>
+    </button>
+  </div>
+
+  <ul class="games">
+
+    <li class="slab" id="jelly-roomies">
+      <div class="head">
+        <img src="icons/jelly-roomies.png" alt="" width="72" height="72">
+        <div>
+          <h2>Jelly Roomies</h2>
+          <p class="line">Slide the dividers so every jelly gets exactly the room it needs.</p>
+        </div>
+      </div>
+      <div class="stores">
+        <a class="store ios" href="https://apps.apple.com/app/id6830168370">App Store</a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.roomtobreathe">Google Play</a>
+      </div>
+    </li>
+
+    <li class="slab" id="midpoint">
+      <div class="head">
+        <img src="icons/midpoint.png" alt="" width="72" height="72">
+        <div>
+          <h2>MIDPOINT</h2>
+          <p class="line">One slide, one chain. Read the board and clear it in a single move.</p>
+        </div>
+      </div>
+      <div class="stores">
+        <span class="store soon">App Store: soon</span>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.midpointchain">Google Play</a>
+      </div>
+    </li>
+
+    <li class="slab" id="second-hand">
+      <div class="head">
+        <img src="icons/second-hand.png" alt="" width="72" height="72">
+        <div>
+          <h2>Second Hand</h2>
+          <p class="line">One finger, many hands. Every press is recorded and comes back to help you.</p>
+        </div>
+      </div>
+      <div class="stores">
+        <span class="store soon">App Store: soon</span>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.secondhandpuzzle">Google Play</a>
+      </div>
+    </li>
+
+    <li class="slab" id="driftboard">
+      <div class="head">
+        <img src="icons/driftboard.png" alt="" width="72" height="72">
+        <div>
+          <h2>Driftboard</h2>
+          <p class="line">Swipe a tile. It slides until something stops it. Bring every colour together.</p>
+        </div>
+      </div>
+      <div class="stores">
+        <span class="store soon">App Store: soon</span>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.driftboardpuzzle">Google Play</a>
+      </div>
+    </li>
+
+  </ul>
+
+  <footer>© 2026 jacdoesit</footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  document.getElementById("theme").addEventListener("click", function () {
+    var t = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = t;
+    try { localStorage.setItem("theme", t); } catch (e) {}
+  });
+
+  // The visitor's own store gets the blue button; on a desktop both stay neutral.
+  var ua = navigator.userAgent || "";
+  var mine = /Android/i.test(ua) ? "android"
+    : (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) ? "ios" : null;
+  if (mine) {
+    var links = document.querySelectorAll("a.store." + mine);
+    for (var i = 0; i < links.length; i++) links[i].classList.add("main");
+  }
+})();
+</script>
+</body>
+</html>
