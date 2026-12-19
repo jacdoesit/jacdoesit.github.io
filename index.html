@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jacdoesit — puzzle games</title>
-<meta name="description" content="Puzzle games by jacdoesit: Jelly Roomies, MIDPOINT, Second Hand and Driftboard. Free on the App Store and Google Play.">
+<meta name="description" content="Puzzle games by jacdoesit: Jelly Roomies, MIDPOINT, Second Hand, Driftboard, Hold the Wall, QUORUM, RECOIL and RELAY. Free on the App Store and Google Play.">
 <meta property="og:title" content="jacdoesit — puzzle games">
-<meta property="og:description" content="Jelly Roomies, MIDPOINT, Second Hand and Driftboard. Free to play.">
+<meta property="og:description" content="Eight puzzle games: Jelly Roomies, MIDPOINT, Second Hand, Driftboard, Hold the Wall, QUORUM, RECOIL and RELAY. Free to play.">
 <meta property="og:image" content="https://jacdoesit.github.io/icons/jelly-roomies.png">
 <meta name="theme-color" content="#E3E1EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#4A4868" media="(prefers-color-scheme: dark)">
@@ -23,7 +23,7 @@
   --board: #F6F5FB;
   --cell-a: #D6D3E6; --cell-lip: #8E8BA8;
   --text: #3B3956; --soft: #5A587E;
-  --blue: #2F7DF0; --blue-lip: #1F5CC0; --cream: #FFFAF0;
+ 
   --focus: #3B3956;
 }
 :root[data-theme="dark"] {
@@ -70,24 +70,15 @@ h1 { font-weight: 700; font-size: clamp(34px, 10vw, 48px); line-height: 1; margi
 .head img { width: 72px; height: 72px; border-radius: 18px; flex: none; box-shadow: 0 4px 0 var(--ground-shadow); }
 h2 { font-weight: 700; font-size: 22px; line-height: 1.15; margin: 0 0 4px; }
 .line { margin: 0; font-size: 15px; color: var(--soft); }
-.stores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-.store {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 52px; padding: 0 10px; border-radius: 16px; text-decoration: none;
-  font-weight: 600; font-size: 17px; white-space: nowrap;
-  background: var(--cell-a); color: var(--text); box-shadow: 0 4px 0 var(--cell-lip);
-  transition: transform .08s, box-shadow .08s, background-color .25s;
-}
-.store:active { transform: translateY(4px); box-shadow: 0 0 0 var(--cell-lip); }
-.store.main { background: var(--blue); color: var(--cream); box-shadow: 0 5px 0 var(--blue-lip); }
-.store.main:active { transform: translateY(5px); box-shadow: 0 0 0 var(--blue-lip); }
-.store.soon { background: none; box-shadow: inset 0 0 0 2px var(--cell-a); color: var(--soft); font-size: 15px; }
-.store svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+/* The stores' own badges, unaltered (brand/store-badges): same height, each store's clear space kept by the gap. */
+.store { display: block; line-height: 0; border-radius: 8px; transition: transform .08s; }
+.store:active { transform: translateY(2px); }
+.store img { display: block; height: 44px; width: auto; }
 
 footer { color: var(--soft); font-size: 14px; text-align: center; padding-top: 4px; }
 footer a { color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-@media (max-width: 359px) { .stores { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; } }
 </style>
 <script>
@@ -125,8 +116,8 @@ footer a { color: inherit; }
         </div>
       </div>
       <div class="stores">
-        <a class="store ios" href="https://apps.apple.com/app/id6830168370">App Store</a>
-        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.roomtobreathe">Google Play</a>
+        <a class="store ios" href="https://apps.apple.com/app/id6830168370"><img src="badges/appstore.svg" alt="Download on the App Store" width="132" height="44"></a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.roomtobreathe"><img src="badges/googleplay.png" alt="Get it on Google Play" width="148" height="44"></a>
       </div>
     </li>
 
@@ -139,8 +130,8 @@ footer a { color: inherit; }
         </div>
       </div>
       <div class="stores">
-        <a class="store ios" href="https://apps.apple.com/app/id6845073485">App Store</a>
-        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.midpointchain">Google Play</a>
+        <a class="store ios" href="https://apps.apple.com/app/id6845073485"><img src="badges/appstore.svg" alt="Download on the App Store" width="132" height="44"></a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.midpointchain"><img src="badges/googleplay.png" alt="Get it on Google Play" width="148" height="44"></a>
       </div>
     </li>
 
@@ -153,8 +144,8 @@ footer a { color: inherit; }
         </div>
       </div>
       <div class="stores">
-        <a class="store ios" href="https://apps.apple.com/app/id6844594610">App Store</a>
-        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.secondhandpuzzle">Google Play</a>
+        <a class="store ios" href="https://apps.apple.com/app/id6844594610"><img src="badges/appstore.svg" alt="Download on the App Store" width="132" height="44"></a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.secondhandpuzzle"><img src="badges/googleplay.png" alt="Get it on Google Play" width="148" height="44"></a>
       </div>
     </li>
 
@@ -167,8 +158,64 @@ footer a { color: inherit; }
         </div>
       </div>
       <div class="stores">
-        <a class="store ios" href="https://apps.apple.com/app/id6844594712">App Store</a>
-        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.driftboardpuzzle">Google Play</a>
+        <a class="store ios" href="https://apps.apple.com/app/id6844594712"><img src="badges/appstore.svg" alt="Download on the App Store" width="132" height="44"></a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.driftboardpuzzle"><img src="badges/googleplay.png" alt="Get it on Google Play" width="148" height="44"></a>
+      </div>
+    </li>
+
+    <li class="slab" id="hold-the-wall">
+      <div class="head">
+        <img src="icons/hold-the-wall.png" alt="" width="72" height="72">
+        <div>
+          <h2>Hold the Wall</h2>
+          <p class="line">The army is coming and you have just enough stone. Build the wall and keep every house standing.</p>
+        </div>
+      </div>
+      <div class="stores">
+        <a class="store ios" href="https://apps.apple.com/app/id6847289097"><img src="badges/appstore.svg" alt="Download on the App Store" width="132" height="44"></a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.holdthewall"><img src="badges/googleplay.png" alt="Get it on Google Play" width="148" height="44"></a>
+      </div>
+    </li>
+
+    <li class="slab" id="quorum">
+      <div class="head">
+        <img src="icons/quorum.png" alt="" width="72" height="72">
+        <div>
+          <h2>QUORUM</h2>
+          <p class="line">Every block wants exactly its number of neighbours. Place one block and watch the chain clear the board.</p>
+        </div>
+      </div>
+      <div class="stores">
+        <a class="store ios" href="https://apps.apple.com/app/id6847289259"><img src="badges/appstore.svg" alt="Download on the App Store" width="132" height="44"></a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.quorum"><img src="badges/googleplay.png" alt="Get it on Google Play" width="148" height="44"></a>
+      </div>
+    </li>
+
+    <li class="slab" id="recoil">
+      <div class="head">
+        <img src="icons/recoil.png" alt="" width="72" height="72">
+        <div>
+          <h2>RECOIL</h2>
+          <p class="line">One nudge can clear the whole board. Equal blocks burst and shove their neighbours.</p>
+        </div>
+      </div>
+      <div class="stores">
+        <a class="store ios" href="https://apps.apple.com/app/id6847289379"><img src="badges/appstore.svg" alt="Download on the App Store" width="132" height="44"></a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.recoil"><img src="badges/googleplay.png" alt="Get it on Google Play" width="148" height="44"></a>
+      </div>
+    </li>
+
+    <li class="slab" id="relay">
+      <div class="head">
+        <img src="icons/relay.png" alt="" width="72" height="72">
+        <div>
+          <h2>RELAY</h2>
+          <p class="line">Slide the arrow blocks into place, then flick the gold block once. Every block it hits runs its arrow's way.</p>
+        </div>
+      </div>
+      <div class="stores">
+        <a class="store ios" href="https://apps.apple.com/app/id6847289752"><img src="badges/appstore.svg" alt="Download on the App Store" width="132" height="44"></a>
+        <a class="store android" href="https://play.google.com/store/apps/details?id=com.jacdoesit.relay"><img src="badges/googleplay.png" alt="Get it on Google Play" width="148" height="44"></a>
       </div>
     </li>
 
@@ -186,15 +233,6 @@ footer a { color: inherit; }
     root.dataset.theme = t;
     try { localStorage.setItem("theme", t); } catch (e) {}
   });
-
-  // The visitor's own store gets the blue button; on a desktop both stay neutral.
-  var ua = navigator.userAgent || "";
-  var mine = /Android/i.test(ua) ? "android"
-    : (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) ? "ios" : null;
-  if (mine) {
-    var links = document.querySelectorAll("a.store." + mine);
-    for (var i = 0; i < links.length; i++) links[i].classList.add("main");
-  }
 })();
 </script>
 </body>
